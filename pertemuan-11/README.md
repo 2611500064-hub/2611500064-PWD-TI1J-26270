@@ -27,3 +27,8 @@
 - Menentukan kueri `SELECT * FROM tbl_kontak_2611500064` dan menjalankannya menggunakan `mysqli_query()`.
 - Menambahkan pemeriksaan keberhasilan kueri dan mengambil seluruh baris data ke dalam larik asosiatif `$dataKontak` menggunakan `mysqli_fetch_assoc()`.
 - Memeriksa jumlah dan struktur data menggunakan `var_dump($dataKontak)` (hasil: 2 baris data dengan 9 kolom atribut sesuai tabel), lalu menonaktifkan `var_dump()`.
+
+### Bagian G: Menampilkan Data Basis Data pada Halaman Web
+- Mengganti penyajian data berbasis `$_SESSION` pada `<article id="hasilKontak">` dengan data dari basis data menggunakan perulangan `foreach`.
+- Mengamankan setiap atribut HTML dengan fungsi `bersihkan()` (`htmlspecialchars`) serta mempertahankan pergantian baris pada pesan dengan `nl2br()`.
+- Menambahkan kondisi `if (count($dataKontak) > 0)` dan menguji tampilan saat tabel berisi data maupun saat tabel kosong (hasil: *Belum ada data kontak yang tersimpan.*).
