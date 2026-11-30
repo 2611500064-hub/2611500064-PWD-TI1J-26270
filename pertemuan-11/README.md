@@ -18,3 +18,7 @@
 - Membuat berkas `koneksi.php` menggunakan MySQLi prosedural dengan `mysqli_report(MYSQLI_REPORT_OFF)` dan `mysqli_connect()`.
 - Menguji keberhasilan koneksi menggunakan `uji_koneksi.php` (hasil: *Koneksi ke basis data berhasil.*) dan menghapus berkas uji tersebut setelah selesai.
 - Menguji penanganan kegagalan koneksi dengan mengubah nama basis data menjadi `db_tidak_tersedia` (hasil: *Koneksi ke basis data gagal.*), lalu mengembalikannya ke `db_pwd_2611500064`.
+
+### Bagian E: Mengintegrasikan Koneksi ke Halaman Utama
+- Memuat berkas `koneksi.php` pada bagian awal `index.php` menggunakan `require_once("koneksi.php");` dan menonaktifkan `session_start()`.
+- Menguji akses halaman utama melalui peramban dan memastikan halaman dapat dibuka tanpa galat koneksi.
