@@ -22,3 +22,8 @@
 ### Bagian E: Mengintegrasikan Koneksi ke Halaman Utama
 - Memuat berkas `koneksi.php` pada bagian awal `index.php` menggunakan `require_once("koneksi.php");` dan menonaktifkan `session_start()`.
 - Menguji akses halaman utama melalui peramban dan memastikan halaman dapat dibuka tanpa galat koneksi.
+
+### Bagian F: Mengambil Data dari Basis Data Menggunakan Operasi READ
+- Menentukan kueri `SELECT * FROM tbl_kontak_2611500064` dan menjalankannya menggunakan `mysqli_query()`.
+- Menambahkan pemeriksaan keberhasilan kueri dan mengambil seluruh baris data ke dalam larik asosiatif `$dataKontak` menggunakan `mysqli_fetch_assoc()`.
+- Memeriksa jumlah dan struktur data menggunakan `var_dump($dataKontak)` (hasil: 2 baris data dengan 9 kolom atribut sesuai tabel), lalu menonaktifkan `var_dump()`.
