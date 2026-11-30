@@ -32,3 +32,7 @@
 - Mengganti penyajian data berbasis `$_SESSION` pada `<article id="hasilKontak">` dengan data dari basis data menggunakan perulangan `foreach`.
 - Mengamankan setiap atribut HTML dengan fungsi `bersihkan()` (`htmlspecialchars`) serta mempertahankan pergantian baris pada pesan dengan `nl2br()`.
 - Menambahkan kondisi `if (count($dataKontak) > 0)` dan menguji tampilan saat tabel berisi data maupun saat tabel kosong (hasil: *Belum ada data kontak yang tersimpan.*).
+
+### Bagian H: Mengekspor Basis Data dan Tabel Praktikum
+- Mengekspor basis data `db_pwd_2611500064` melalui phpMyAdmin menggunakan metode **Quick** dengan format **SQL**.
+- Menyimpan berkas hasil ekspor ke dalam direktori `pertemuan-11\db_pwd_2611500064.sql` dan memverifikasi kelengkapan struktur tabel `tbl_kontak_2611500064` serta data kontak di dalamnya.
