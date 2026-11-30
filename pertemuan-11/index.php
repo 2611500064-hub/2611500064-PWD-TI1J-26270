@@ -1,6 +1,9 @@
 <?php
-session_start();
+#dimatikan pada P11
+#session_start();
 require_once("fungsi.php");
+#P11
+require_once("koneksi.php");
 
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {

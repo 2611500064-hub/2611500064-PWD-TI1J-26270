@@ -5,4 +5,16 @@
 - **Nama:** Azhar Nashrullah
 - **Program Studi:** Teknik Informatika
 - **Tahun Akademik:** 2026/2027
-- **Semester:** gasal
+- **Semester:** Gasal
+
+## Perkembangan Praktikum
+
+### Bagian B: Persiapan Pengembangan P11
+- Menyalin seluruh artefak dari `pertemuan-10` ke `pertemuan-11` sebagai baseline.
+- Layanan Apache dan MySQL aktif di Laragon.
+- Basis data `db_pwd_2611500064` dan tabel `tbl_kontak_2611500064` (beserta 9 atribut dan 2 data awal) tersedia di phpMyAdmin.
+
+### Bagian D: Membuat dan Menguji Berkas Koneksi PHP-MySQL
+- Membuat berkas `koneksi.php` menggunakan MySQLi prosedural dengan `mysqli_report(MYSQLI_REPORT_OFF)` dan `mysqli_connect()`.
+- Menguji keberhasilan koneksi menggunakan `uji_koneksi.php` (hasil: *Koneksi ke basis data berhasil.*) dan menghapus berkas uji tersebut setelah selesai.
+- Menguji penanganan kegagalan koneksi dengan mengubah nama basis data menjadi `db_tidak_tersedia` (hasil: *Koneksi ke basis data gagal.*), lalu mengembalikannya ke `db_pwd_2611500064`.
