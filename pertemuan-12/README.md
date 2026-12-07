@@ -34,3 +34,16 @@ Pada tahap ini ditambahkan mekanisme penangkapan request `POST` dan filter masuk
 3. **Verifikasi Pengujian:**
    - Pengisian formulir sesuai aturan menampilkan notifikasi sukses dan melakukan pengalihan halaman (*redirect*).
    - Pengujian langsung ke validasi PHP (dengan menonaktifkan sementara atribut `data-validation` pada elemen `<form>` lalu mengembalikannya semula) berhasil menampilkan pesan galat dan menjaga isian sebelumnya tetap tampil pada kolom formulir.
+
+---
+
+### 3. Penyimpanan Data Prepared Statement & PRG Pattern (Tahap Akhir)
+
+Pada tahap penyelesaian ini, data yang lulus validasi disimpan permanen ke MySQL dan ditampilkan secara dinamis:
+
+1. **Operasi CREATE Aman:** Menggunakan `mysqli_prepare()`, `mysqli_stmt_bind_param()` dengan tipe parameter `"ssisssss"`, `mysqli_stmt_execute()`, dan `mysqli_stmt_close()` untuk menyisipkan data ke `tbl_kontak_2611500064`.
+2. **Penerapan Post-Redirect-Get (PRG):** Setelah proses `INSERT` selesai, skrip melakukan `header("Location: index.php#contact"); exit;` agar halaman berpindah ke metode `GET` sehingga tidak terjadi pengiriman ulang data ketika pengguna menekan tombol *Refresh* (`F5`).
+3. **Tampilan Data & Ekspor Akhir:**
+   - Kueri `SELECT * FROM tbl_kontak_2611500064 ORDER BY id DESC` dijalankan setelah blok pemrosesan `POST` agar data terbaru langsung tampil di urutan paling atas halaman.
+   - Uji coba masukan berisi tanda petik tunggal dan sintaks SQL berjalan aman sebagai teks biasa dan ter-escape melalui fungsi `bersihkan()`.
+   - Struktur dan isi terbaru database `db_pwd_2611500064` telah diekspor kembali ke berkas `pertemuan-12/db_pwd_2611500064.sql`.

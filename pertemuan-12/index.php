@@ -5,21 +5,6 @@ require_once("fungsi.php"); # Penggunaan require_once() memastikan berkas terseb
 # P11
 require_once("koneksi.php");
 
-// P11: Mengambil data kontak dari basis data menggunakan operasi READ.
-$sql = "SELECT * FROM tbl_kontak_2611500064";
-$hasil = mysqli_query($koneksi, $sql);
-
-// P11: Memeriksa keberhasilan kueri SELECT.
-if (!$hasil) {
-    die("Kueri SELECT gagal dijalankan.");
-}
-
-// P11: Mengambil hasil kueri sebagai larik asosiatif.
-$dataKontak = [];
-while ($baris = mysqli_fetch_assoc($hasil)) {
-    $dataKontak[] = $baris;
-}
-
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
 
@@ -129,13 +114,46 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         // Menggabungkan pilihan minat menjadi satu teks.
         $minat = implode(", ", $minatValid);
 
-        // TAHAP 1: Uji validasi lolos sebelum implementasi INSERT pada Tahap 2.
-        $_SESSION["status_validasi"] = "Validasi sisi peladen berhasil! (Siap lanjut ke Tahap 2: INSERT Database).";
-        unset($_SESSION["form_errors"]);
-        unset($_SESSION["old_input"]);
+        // P12: Menyimpan data ke basis data menggunakan Prepared Statement.
+        $sqlInsert = "INSERT INTO tbl_kontak_2611500064
+            (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+        $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+        if (!$stmt) {
+            $_SESSION["form_errors"] = ["Gagal menyiapkan perintah penyimpanan data."];
+            $_SESSION["old_input"] = $oldInput;
+            unset($_SESSION["status_validasi"]);
+        } else {
+            mysqli_stmt_bind_param(
+                $stmt,
+                "ssisssss",
+                $nama,
+                $email,
+                $semesterValid,
+                $tanggal,
+                $jenisPesan,
+                $minat,
+                $prodi,
+                $pesan
+            );
+
+            if (mysqli_stmt_execute($stmt)) {
+                $_SESSION["status_validasi"] = "Data kontak berhasil disimpan ke basis data.";
+                unset($_SESSION["form_errors"]);
+                unset($_SESSION["old_input"]);
+            } else {
+                $_SESSION["form_errors"] = ["Data kontak gagal disimpan ke basis data."];
+                $_SESSION["old_input"] = $oldInput;
+                unset($_SESSION["status_validasi"]);
+            }
+
+            mysqli_stmt_close($stmt);
+        }
     }
 
-    // Mengarahkan kembali browser ke halaman GET.
+    // Mengarahkan kembali browser ke halaman GET (Post-Redirect-Get).
     header("Location: index.php#contact");
     exit;
 }
@@ -149,6 +167,21 @@ $oldInput = $_SESSION["old_input"] ?? [];
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+
+// P11: Mengambil data kontak dari basis data menggunakan operasi READ.
+$sql = "SELECT * FROM tbl_kontak_2611500064 ORDER BY id DESC";
+$hasil = mysqli_query($koneksi, $sql);
+
+// P11: Memeriksa keberhasilan kueri SELECT.
+if (!$hasil) {
+    die("Kueri SELECT gagal dijalankan.");
+}
+
+// P11: Mengambil hasil kueri sebagai larik asosiatif.
+$dataKontak = [];
+while ($baris = mysqli_fetch_assoc($hasil)) {
+    $dataKontak[] = $baris;
+}
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
