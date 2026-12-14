@@ -110,3 +110,24 @@ SELECT * FROM tbl_kontak_2611500064 WHERE id = ?
 $minatForm =$recordDitemukan
     ? array_map("trim", explode(",", $dataEdit["minat"]))
     : ($oldInput["minat"] ?? []);
+    ## G.3 Penerapan Nilai Awal pada Input dan Textarea
+**Elemen formulir yang diperbarui:**
+
+| Elemen | Sumber nilai | Pengamanan keluaran |
+| :--- | :--- | :--- |
+| Nama | `$nilaiForm["nama"]` | `bersihkan()` |
+| Email | `$nilaiForm["email"]` | `bersihkan()` |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()` |
+| Tanggal | `$nilaiForm["tanggal"]` | `bersihkan()` |
+| Pesan | `$nilaiForm["pesan"]` | `bersihkan()` |
+
+**Hasil pemeriksaan kode:**
+- Input nama: Sesuai
+- Input email: Sesuai
+- Input semester: Sesuai
+- Input tanggal: Sesuai
+- Textarea pesan: Sesuai
+
+**Catatan hasil pemeriksaan:** Kelima elemen input dan textarea telah diubah untuk menggunakan `$nilaiForm` dan diamankan menggunakan fungsi `bersihkan()` sebelum ditampilkan ke HTML.
+- **Status pemeriksaan:** Sesuai
+- **Catatan kendala:** Tidak ada.

@@ -433,22 +433,22 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label><br />
-                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
+                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email</label><br />
-                    <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
+                    <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" />
                 </div>
 
                 <div class="form-group">
                     <label for="semester">Semester</label><br />
-                    <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
+                    <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" />
                 </div>
 
                 <div class="form-group">
                     <label for="tanggal">Tanggal Kunjungan</label><br />
-                    <input class="input-form" type="date" id="tanggal" name="tanggal" required value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
+                    <input class="input-form" type="date" id="tanggal" name="tanggal" required value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" />
                 </div>
 
                 <div class="form-group">
@@ -478,7 +478,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
                 <div class="form-group">
                     <label for="pesan">Pesan</label><br />
-                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
+                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
                 </div>
 
                 <button type="submit">Kirim</button>
