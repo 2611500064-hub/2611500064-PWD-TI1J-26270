@@ -33,3 +33,17 @@
 - **Catatan hasil pemeriksaan:** Aplikasi P13 berhasil disalin dari P12, dapat diakses melalui localhost, dan seluruh data kontak tampil dengan baik.
 - **Status pemeriksaan:** Berhasil
 - **Catatan kendala:** Tidak ada.
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- **Nama basis data:** `db_pwd_nim`
+- **Nama tabel:** `tbl_kontak_nim`
+- **Atribut primary key:** `id`
+- **Tipe data id:** `INT`
+- **AUTO_INCREMENT:** Ya
+- **Jumlah record saat pemeriksaan:** [Isi jumlah baris data Anda, misal: 5]
+- **Record yang tersedia untuk pengujian:** [Isi ID yang ada di tabel, misal: ID 1, 2, 3, 4, 5]
+- **Hasil pemeriksaan:**
+  - Basis data tersedia: Ya
+  - Tabel kontak tersedia: Ya
+  - Primary key dan AUTO_INCREMENT sesuai: Ya
+  - Record kontak tersedia: Ya
+- **Catatan:** Tidak ada.
