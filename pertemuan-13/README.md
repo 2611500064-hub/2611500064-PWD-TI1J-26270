@@ -79,3 +79,9 @@
 **Catatan hasil pengujian:** Parameter `id` berhasil diterima melalui `$_GET`. Nilai bilangan bulat positif lolos validasi tanpa pesan kesalahan, sedangkan nilai `abc` dan `0` ditolak serta menampilkan pesan `ID data tidak valid.`.
 - **Status pengujian:** Berhasil
 - **Catatan kendala:** Tidak ada.
+## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+
+### 1. Kueri SELECT
+Kueri yang digunakan untuk mengambil satu record berdasarkan primary key:
+```sql
+SELECT * FROM tbl_kontak_2611500064 WHERE id = ?
