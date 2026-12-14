@@ -104,3 +104,9 @@ SELECT * FROM tbl_kontak_2611500064 WHERE id = ?
 **Catatan hasil pemeriksaan:** Penempatan deklarasi variabel `$modeEdit`, `$recordDitemukan`, dan `$nilaiForm` telah sesuai setelah proses pengambilan data session, serta sumber nilai formulir telah dibedakan antara `$dataEdit` (mode edit) dan `$oldInput` (mode tambah).
 - **Status pemeriksaan:** Sesuai
 - **Catatan kendala:** Tidak ada.
+## G.2 Pengolahan Data Minat untuk Checkbox
+**Kode pengolahan:**
+```php
+$minatForm =$recordDitemukan
+    ? array_map("trim", explode(",", $dataEdit["minat"]))
+    : ($oldInput["minat"] ?? []);
