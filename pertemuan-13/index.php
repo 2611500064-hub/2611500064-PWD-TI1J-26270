@@ -221,6 +221,13 @@ unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
 
+// P13: Menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+// Menentukan sumber nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2611500064 ORDER BY id DESC";
 $hasil = mysqli_query($koneksi, $sql);

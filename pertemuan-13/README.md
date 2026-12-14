@@ -85,3 +85,22 @@
 Kueri yang digunakan untuk mengambil satu record berdasarkan primary key:
 ```sql
 SELECT * FROM tbl_kontak_2611500064 WHERE id = ?
+## G.1 Penentuan Sumber Nilai Formulir
+**Variabel yang digunakan:**
+
+| Variabel | Fungsi |
+| :--- | :--- |
+| `$modeEdit` | Menentukan apakah URL memuat parameter `id` |
+| `$recordDitemukan` | Menentukan apakah record berhasil diperoleh melalui SELECT |
+| `$nilaiForm` | Menentukan sumber nilai awal formulir |
+| `$oldInput` | Mempertahankan masukan sebelumnya pada formulir tambah |
+
+**Hasil pemeriksaan kode:**
+- Kode pengambilan `$oldInput` dari session: Tetap tersedia
+- Deklarasi `$modeEdit`: Sesuai
+- Deklarasi `$recordDitemukan`: Sesuai
+- Penentuan `$nilaiForm`: Sesuai
+
+**Catatan hasil pemeriksaan:** Penempatan deklarasi variabel `$modeEdit`, `$recordDitemukan`, dan `$nilaiForm` telah sesuai setelah proses pengambilan data session, serta sumber nilai formulir telah dibedakan antara `$dataEdit` (mode edit) dan `$oldInput` (mode tambah).
+- **Status pemeriksaan:** Sesuai
+- **Catatan kendala:** Tidak ada.
