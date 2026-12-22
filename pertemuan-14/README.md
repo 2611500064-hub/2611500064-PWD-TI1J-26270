@@ -61,3 +61,9 @@ Alur UPDATE P14 memisahkan penerimaan POST, validasi primary key & data masukan,
 - Validasi primary key (`$idUpdate`): Khusus aksi `update`, nilai `$_POST["id"]` divalidasi dengan `FILTER_VALIDATE_INT` (`min_range => 1`).
 - Penanganan tidak valid: Menyimpan pesan kesalahan ke `$_SESSION["form_errors"]`, mengaktifkan `$_SESSION["blokir_form"] = true`, redirect ke `index.php#contact`, lalu `exit`.
 - Status: Selesai.
+## F. Memvalidasi dan Menormalisasi Data Perubahan
+- Pengambilan data teks (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `prodi`, `pesan`) diperiksa dengan `is_string()` dan dinormalisasi dengan `trim()`.
+- Data checkbox `minat` dibatasi pada nilai `HTML` dan `CSS`, lalu duplikasinya dihapus menggunakan `array_values(array_unique($minatValid))`.
+- Validasi sisi peladen diterapkan pada seluruh 8 elemen formulir.
+- Nilai masukan disusun ke dalam larik `$oldInput` dan disimpan ke `$_SESSION["old_input"]` beserta `$_SESSION["form_errors"]` apabila terjadi kesalahan validasi.
+- Status: Selesai
