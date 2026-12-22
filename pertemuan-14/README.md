@@ -50,16 +50,8 @@ Alur UPDATE P14 memisahkan penerimaan POST, validasi primary key & data masukan,
 
 **Status pembelajaran:** Selesai
 **Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
-## D.1 Pemeriksaan Struktur Formulir Edit
-Berkas yang diperiksa: `index.php`
-Elemen formulir: `#contactForm`
-Metode formulir: `POST`
-Tujuan pengiriman: `index.php`
-Pencegahan pengiriman pada mode edit: Ditemukan
-Data lama pada formulir edit: Ditampilkan
-Tombol formulir tambah: Tersedia
-
-**Hasil pemeriksaan aktual:**
-Struktur formulir pada mode tambah dan edit sudah sesuai dengan baseline P13. Mode edit masih menggunakan `onsubmit="return false;"`.
-
-**Status pemeriksaan:** Selesai      
+## D. Menyiapkan Pemrosesan Formulir Edit melalui POST
+- Atribut `onsubmit="return false;"` pada mode edit sudah dihapus.
+- Input tersembunyi `aksi` (`update` / `tambah`) dan `id` (pada mode edit dengan record ditemukan) sudah ditambahkan.
+- Tombol formulir sudah dibedakan: mode tambah menampilkan `Kirim` & `Batal`, mode edit dengan record ditemukan menampilkan `Simpan Perubahan` & tautan `Batal` ke `index.php#contact`, sedangkan mode edit dengan record tidak ditemukan tidak menampilkan tombol pengiriman.
+- Status: Selesai.
