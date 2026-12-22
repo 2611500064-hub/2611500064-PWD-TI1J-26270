@@ -55,3 +55,9 @@ Alur UPDATE P14 memisahkan penerimaan POST, validasi primary key & data masukan,
 - Input tersembunyi `aksi` (`update` / `tambah`) dan `id` (pada mode edit dengan record ditemukan) sudah ditambahkan.
 - Tombol formulir sudah dibedakan: mode tambah menampilkan `Kirim` & `Batal`, mode edit dengan record ditemukan menampilkan `Simpan Perubahan` & tautan `Batal` ke `index.php#contact`, sedangkan mode edit dengan record tidak ditemukan tidak menampilkan tombol pengiriman.
 - Status: Selesai.
+## E. Menerima dan Memvalidasi Permintaan UPDATE
+- Pemeriksaan metode permintaan: `$_SERVER["REQUEST_METHOD"] === "POST"`
+- Pemeriksaan aksi formulir (`$aksiForm`): Hanya mengizinkan `tambah` dan `update` menggunakan `in_array()`.
+- Validasi primary key (`$idUpdate`): Khusus aksi `update`, nilai `$_POST["id"]` divalidasi dengan `FILTER_VALIDATE_INT` (`min_range => 1`).
+- Penanganan tidak valid: Menyimpan pesan kesalahan ke `$_SESSION["form_errors"]`, mengaktifkan `$_SESSION["blokir_form"] = true`, redirect ke `index.php#contact`, lalu `exit`.
+- Status: Selesai.

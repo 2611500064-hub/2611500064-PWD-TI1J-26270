@@ -58,10 +58,35 @@ if (isset($_GET["id"])) {
     }
 }
 
-// P12: Mengambil dan memvalidasi data formulir.
+// P12/P14: Memproses formulir tambah dan edit.
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // P14: Tahap E - Mengambil aksi formulir dan menyiapkan variabel ID update.
+    $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+    $idUpdate = null;
+
+    // P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
+    if (!in_array($aksiForm, ["tambah", "update"], true)) {
+        $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
+        $_SESSION["blokir_form"] = true;
+        header("Location: index.php#contact");
+        exit;
+    }
+
+    // P14: Memvalidasi primary key sebelum proses UPDATE.
+    if ($aksiForm === "update") {
+        $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+        $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+        if ($idUpdate === false) {
+            $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
+            $_SESSION["old_input"] = [];
+            $_SESSION["blokir_form"] = true;
+            header("Location: index.php#contact");
+            exit;
+        }
+    }
+
     // Mengambil data teks dari formulir.
     $nama = is_string($_POST["nama"] ?? null)
         ? trim($_POST["nama"])
@@ -428,13 +453,21 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                 </p>
             <?php endif; ?>
 
+            <!-- P14: Tahap D - Formulir Edit melalui POST -->
             <form id="contactForm"
-                  class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
-                  <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-                  action="index.php"
-                  method="post"
-                  novalidate
-                  <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+                class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+                <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+                action="index.php"
+                method="post"
+                novalidate>
+
+                <?php if ($modeEdit && $recordDitemukan): ?>
+                    <input type="hidden" name="aksi" value="update" />
+                    <input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
+                <?php elseif (!$modeEdit): ?>
+                    <input type="hidden" name="aksi" value="tambah" />
+                <?php endif; ?>
+
                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
                 <div class="form-group">
@@ -487,12 +520,10 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                     <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
                 </div>
 
-                <?php if ($modeEdit): ?>
-                    <p>
-                        Formulir edit sedang dalam tahap penyajian data.
-                        Penyimpanan perubahan akan diterapkan pada P14.
-                    </p>
-                <?php else: ?>
+                <?php if ($modeEdit && $recordDitemukan): ?>
+                    <button type="submit">Simpan Perubahan</button>
+                    <a href="index.php#contact">Batal</a>
+                <?php elseif (!$modeEdit): ?>
                     <button type="submit">Kirim</button>
                     <button type="reset">Batal</button>
                 <?php endif; ?>
