@@ -29,3 +29,15 @@
 ### Kesiapan UAS & Pengumpulan (H–I)
 - Latihan CRUD satu tabel (HTML, CSS, PHP, MySQLi Prepared Statement, session/PRG, Git) sudah diulas untuk durasi ujian 100 menit.
 - Hasil ekspor `db_pwd_2611500064.sql` diletakkan di dalam `pertemuan-15/` bersama seluruh berkas proyek sebelum push akhir.
+# Catatan Praktikum PWD — Pertemuan 15
+
+## Ringkasan Proyek
+- **Mata Kuliah:** Pemrograman Web Dasar (IS205)
+- **Penyusun:** Azhar Nashrullah (`2611500064`)
+- **Folder Kerja:** `pertemuan-15/` (acuan awal dari salinan `pertemuan-14/`)
+- **Basis Data & Tabel:** `db_pwd_2611500064` — `tbl_kontak_2611500064`
+
+## Tahap A–C: Persiapan & Alur DELETE
+- Salinan berkas inti dari `pertemuan-14/` dipindahkan ke `pertemuan-15/` tanpa mengubah arsip pertemuan sebelumnya.
+- Apache dan MySQL aktif; struktur `id` (`INT`, `PRIMARY KEY`, `AUTO_INCREMENT`) sudah dicek di phpMyAdmin.
+- Alur `POST` + `confirm()` + Prepared Statement + PRG dipetakan sebelum ada perubahan kode.
